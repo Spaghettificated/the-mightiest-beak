@@ -1,0 +1,42 @@
+[gd_scene load_steps=6 format=3 uid="uid://0jmgy36y1000"]
+
+[ext_resource type="Script" uid="uid://3qeh10ie7o8a" path="res://camera_pivot.gd" id="1_eefnk"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_eefnk"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_ig7tw"]
+material = SubResource("StandardMaterial3D_eefnk")
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_0xm2m"]
+radius = 0.160881
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_h2yge"]
+radius = 0.163407
+
+[node name="CameraPivot" type="Node3D"]
+script = ExtResource("1_eefnk")
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.843129, 0.537712, 0, -0.537712, 0.843129, 0, 1.38214, 0.730449)
+
+[node name="headPivot" type="CharacterBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.541145, -0.412266)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="headPivot"]
+transform = Transform3D(0.438097, 0, 0, 0, 0.474717, 0, 0, 0, 0.551505, 0, 0, 0)
+mesh = SubResource("SphereMesh_ig7tw")
+skeleton = NodePath("../../..")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="headPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.0175898, -0.0780869)
+shape = SubResource("SphereShape3D_0xm2m")
+
+[node name="PinJoint3D" type="PinJoint3D" parent="headPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.280857)
+node_a = NodePath("..")
+
+[node name="beakArea" type="Area3D" parent="headPivot"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="headPivot/beakArea"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.299768)
+shape = SubResource("SphereShape3D_h2yge")

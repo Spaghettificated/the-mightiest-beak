@@ -1,0 +1,55 @@
+[gd_scene load_steps=2 format=3 uid="uid://craxo666dvh67"]
+
+[ext_resource type="Script" uid="uid://rck8ehxv7lya" path="res://multiplayer_control.gd" id="1_wnu5p"]
+
+[node name="MultiplayerControl" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_wnu5p")
+
+[node name="host" type="Button" parent="."]
+layout_mode = 0
+offset_left = 160.0
+offset_top = 123.0
+offset_right = 386.0
+offset_bottom = 204.0
+text = "host"
+
+[node name="join" type="Button" parent="."]
+layout_mode = 0
+offset_left = 400.0
+offset_top = 124.0
+offset_right = 613.0
+offset_bottom = 205.0
+text = "join"
+
+[node name="play" type="Button" parent="."]
+layout_mode = 0
+offset_left = 637.0
+offset_top = 55.0
+offset_right = 746.0
+offset_bottom = 204.0
+text = "play"
+
+[node name="name_entry" type="LineEdit" parent="."]
+layout_mode = 0
+offset_left = 221.0
+offset_top = 58.0
+offset_right = 615.0
+offset_bottom = 106.0
+
+[node name="ColorPicker" type="ColorPickerButton" parent="."]
+layout_mode = 0
+offset_left = 167.0
+offset_top = 60.0
+offset_right = 211.0
+offset_bottom = 104.0
+color = Color(1, 1, 1, 1)
+
+[connection signal="button_down" from="host" to="." method="_on_host_button_down"]
+[connection signal="button_down" from="join" to="." method="_on_join_button_down"]
+[connection signal="button_down" from="play" to="." method="_on_play_button_down"]

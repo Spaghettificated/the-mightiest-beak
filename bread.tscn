@@ -1,0 +1,16 @@
+[gd_scene load_steps=3 format=3 uid="uid://co163uniuy2or"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_0xm2m"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_h2yge"]
+size = Vector3(0.252077, 0.182073, 0.327789)
+
+[node name="bread" type="RigidBody3D"]
+mass = 0.349
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.252077, 0, 0, 0, 0.182073, 0, 0, 0, 0.327789, 0, 0, 0)
+mesh = SubResource("BoxMesh_0xm2m")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("BoxShape3D_h2yge")

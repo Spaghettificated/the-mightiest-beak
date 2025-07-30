@@ -1,0 +1,92 @@
+[gd_scene load_steps=14 format=3 uid="uid://crwwxklicmoqt"]
+
+[ext_resource type="Script" uid="uid://cjlyxkl2e0ui3" path="res://level_scene.gd" id="1_h2yge"]
+[ext_resource type="Script" uid="uid://h5dghowo4uya" path="res://spawner.gd" id="2_0xm2m"]
+[ext_resource type="PackedScene" uid="uid://co163uniuy2or" path="res://bread.tscn" id="3_h2yge"]
+[ext_resource type="PackedScene" uid="uid://bhmuyj7stv2jt" path="res://golembio.blend" id="4_1bvp3"]
+[ext_resource type="Script" uid="uid://wh87t6shigeq" path="res://pigeon.gd" id="4_lquwl"]
+[ext_resource type="Script" uid="uid://3qeh10ie7o8a" path="res://camera_pivot.gd" id="6_7mycd"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_7mycd"]
+size = Vector3(4.545, 1.905, 0.595)
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_272bh"]
+data = PackedVector3Array(-2.2725, 0.9525, 0.2975, 2.2725, 0.9525, 0.2975, -2.2725, -0.9525, 0.2975, 2.2725, 0.9525, 0.2975, 2.2725, -0.9525, 0.2975, -2.2725, -0.9525, 0.2975, 2.2725, 0.9525, -0.2975, -2.2725, 0.9525, -0.2975, 2.2725, -0.9525, -0.2975, -2.2725, 0.9525, -0.2975, -2.2725, -0.9525, -0.2975, 2.2725, -0.9525, -0.2975, 2.2725, 0.9525, 0.2975, 2.2725, 0.9525, -0.2975, 2.2725, -0.9525, 0.2975, 2.2725, 0.9525, -0.2975, 2.2725, -0.9525, -0.2975, 2.2725, -0.9525, 0.2975, -2.2725, 0.9525, -0.2975, -2.2725, 0.9525, 0.2975, -2.2725, -0.9525, -0.2975, -2.2725, 0.9525, 0.2975, -2.2725, -0.9525, 0.2975, -2.2725, -0.9525, -0.2975, 2.2725, 0.9525, 0.2975, -2.2725, 0.9525, 0.2975, 2.2725, 0.9525, -0.2975, -2.2725, 0.9525, 0.2975, -2.2725, 0.9525, -0.2975, 2.2725, 0.9525, -0.2975, -2.2725, -0.9525, 0.2975, 2.2725, -0.9525, 0.2975, -2.2725, -0.9525, -0.2975, 2.2725, -0.9525, 0.2975, 2.2725, -0.9525, -0.2975, -2.2725, -0.9525, -0.2975)
+
+[sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_0xm2m"]
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_ig7tw"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0xm2m"]
+albedo_color = Color(0.423529, 0.933333, 0.854902, 1)
+albedo_texture = SubResource("PlaceholderTexture2D_ig7tw")
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_h2yge"]
+lightmap_size_hint = Vector2i(102, 102)
+material = SubResource("StandardMaterial3D_0xm2m")
+size = Vector2(20, 20)
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_5vw27"]
+radius = 0.464218
+
+[node name="Node3D" type="Node3D"]
+script = ExtResource("1_h2yge")
+
+[node name="Wall" type="StaticBody3D" parent="."]
+transform = Transform3D(0.904872, 0, -0.425685, 0, 1, 0, 0.425685, 0, 0.904872, 3.82688, 0.332266, -3.82091)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Wall"]
+mesh = SubResource("BoxMesh_7mycd")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Wall"]
+shape = SubResource("ConcavePolygonShape3D_272bh")
+
+[node name="Floor" type="StaticBody3D" parent="."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor"]
+shape = SubResource("WorldBoundaryShape3D_0xm2m")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Floor"]
+mesh = SubResource("PlaneMesh_h2yge")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -0.227552, 0.973766, 0, -0.973766, -0.227552, 1.33376, 2.69711, -1.89172)
+
+[node name="bread" parent="." instance=ExtResource("3_h2yge")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.59768, 0.765867, -2.48501)
+
+[node name="bread2" parent="." instance=ExtResource("3_h2yge")]
+transform = Transform3D(0.89392, 0, -0.448227, 0, 1, 0, 0.448227, 0, 0.89392, 0.0102269, 0.452771, -2.68482)
+
+[node name="spawner" type="Node" parent="."]
+script = ExtResource("2_0xm2m")
+
+[node name="spawnpoint1" type="Node3D" parent="spawner"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.07848, 0.5, 0)
+
+[node name="spawnpoint2" type="Node3D" parent="spawner"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.363, 0.5, 0)
+
+[node name="spawnpoint3" type="Node3D" parent="spawner"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0573301, 0.5, -9.09325)
+
+[node name="spawnpoint4" type="Node3D" parent="spawner"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.85739, 0.5, 8.03308)
+
+[node name="TruePigeon" type="CharacterBody3D" parent="."]
+script = ExtResource("4_lquwl")
+
+[node name="golembio" parent="TruePigeon" instance=ExtResource("4_1bvp3")]
+transform = Transform3D(0.265999, 0, 0, 0, 0.265999, 0, 0, 0, 0.265999, 0, -0.111284, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="TruePigeon"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.546343, 0.169411)
+shape = SubResource("SphereShape3D_5vw27")
+
+[node name="CameraPivot" type="Node3D" parent="TruePigeon"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.66254, -0.0190625)
+script = ExtResource("6_7mycd")
+
+[node name="Camera3D" type="Camera3D" parent="TruePigeon/CameraPivot"]
+transform = Transform3D(1, 0, 0, 0, 0.940241, 0.340511, 0, -0.340511, 0.940241, 0, 0.973814, 0.828347)
+current = true
