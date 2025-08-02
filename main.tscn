@@ -1,4 +1,4 @@
-[gd_scene load_steps=14 format=3 uid="uid://crwwxklicmoqt"]
+[gd_scene load_steps=15 format=3 uid="uid://crwwxklicmoqt"]
 
 [ext_resource type="Script" uid="uid://cjlyxkl2e0ui3" path="res://level_scene.gd" id="1_h2yge"]
 [ext_resource type="Script" uid="uid://h5dghowo4uya" path="res://spawner.gd" id="2_0xm2m"]
@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://bhmuyj7stv2jt" path="res://golembio.blend" id="4_1bvp3"]
 [ext_resource type="Script" uid="uid://wh87t6shigeq" path="res://pigeon.gd" id="4_lquwl"]
 [ext_resource type="Script" uid="uid://3qeh10ie7o8a" path="res://camera_pivot.gd" id="6_7mycd"]
+[ext_resource type="PackedScene" uid="uid://ccptss1lwdvo1" path="res://platform.tscn" id="7_272bh"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_7mycd"]
 size = Vector3(4.545, 1.905, 0.595)
@@ -74,6 +75,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0573301, 0.5, -9.09325)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.85739, 0.5, 8.03308)
 
 [node name="TruePigeon" type="CharacterBody3D" parent="."]
+transform = Transform3D(0.414333, 0, 0, 0, 0.414333, 0, 0, 0, 0.414333, 0, 1.77406, 2.09338)
 script = ExtResource("4_lquwl")
 
 [node name="golembio" parent="TruePigeon" instance=ExtResource("4_1bvp3")]
@@ -90,3 +92,6 @@ script = ExtResource("6_7mycd")
 [node name="Camera3D" type="Camera3D" parent="TruePigeon/CameraPivot"]
 transform = Transform3D(1, 0, 0, 0, 0.940241, 0.340511, 0, -0.340511, 0.940241, 0, 0.973814, 0.828347)
 current = true
+
+[node name="Platform" parent="." instance=ExtResource("7_272bh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.6022, 0, 0)
