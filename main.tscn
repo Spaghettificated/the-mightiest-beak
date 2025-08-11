@@ -1,11 +1,9 @@
-[gd_scene load_steps=15 format=3 uid="uid://crwwxklicmoqt"]
+[gd_scene load_steps=14 format=3 uid="uid://crwwxklicmoqt"]
 
 [ext_resource type="Script" uid="uid://cjlyxkl2e0ui3" path="res://level_scene.gd" id="1_h2yge"]
 [ext_resource type="Script" uid="uid://h5dghowo4uya" path="res://spawner.gd" id="2_0xm2m"]
-[ext_resource type="PackedScene" uid="uid://co163uniuy2or" path="res://bread.tscn" id="3_h2yge"]
-[ext_resource type="PackedScene" uid="uid://bhmuyj7stv2jt" path="res://golembio.blend" id="4_1bvp3"]
-[ext_resource type="Script" uid="uid://wh87t6shigeq" path="res://pigeon.gd" id="4_lquwl"]
-[ext_resource type="Script" uid="uid://3qeh10ie7o8a" path="res://camera_pivot.gd" id="6_7mycd"]
+[ext_resource type="PackedScene" uid="uid://bvuwrto824sas" path="res://chlebek.blend" id="5_5vw27"]
+[ext_resource type="PackedScene" uid="uid://4n456ved1haw" path="res://true_pigeon.tscn" id="5_7mycd"]
 [ext_resource type="PackedScene" uid="uid://ccptss1lwdvo1" path="res://platform.tscn" id="7_272bh"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_7mycd"]
@@ -27,14 +25,23 @@ lightmap_size_hint = Vector2i(102, 102)
 material = SubResource("StandardMaterial3D_0xm2m")
 size = Vector2(20, 20)
 
-[sub_resource type="SphereShape3D" id="SphereShape3D_5vw27"]
-radius = 0.464218
+[sub_resource type="BoxShape3D" id="BoxShape3D_kek77"]
+size = Vector3(0.121704, 0.123047, 0.0984192)
+
+[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_lquwl"]
+properties/0/path = NodePath(".:position")
+properties/0/spawn = true
+properties/0/replication_mode = 1
+properties/1/path = NodePath(".:rotation")
+properties/1/spawn = true
+properties/1/replication_mode = 1
 
 [node name="Node3D" type="Node3D"]
 script = ExtResource("1_h2yge")
 
 [node name="Wall" type="StaticBody3D" parent="."]
 transform = Transform3D(0.904872, 0, -0.425685, 0, 1, 0, 0.425685, 0, 0.904872, 3.82688, 0.332266, -3.82091)
+collision_mask = 7
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Wall"]
 mesh = SubResource("BoxMesh_7mycd")
@@ -42,7 +49,12 @@ mesh = SubResource("BoxMesh_7mycd")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Wall"]
 shape = SubResource("ConcavePolygonShape3D_272bh")
 
+[node name="Platform" parent="." instance=ExtResource("7_272bh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.6022, 0, 0)
+collision_mask = 7
+
 [node name="Floor" type="StaticBody3D" parent="."]
+collision_mask = 7
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Floor"]
 shape = SubResource("WorldBoundaryShape3D_0xm2m")
@@ -53,20 +65,15 @@ mesh = SubResource("PlaneMesh_h2yge")
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, -0.227552, 0.973766, 0, -0.973766, -0.227552, 1.33376, 2.69711, -1.89172)
 
-[node name="bread" parent="." instance=ExtResource("3_h2yge")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.59768, 0.765867, -2.48501)
-
-[node name="bread2" parent="." instance=ExtResource("3_h2yge")]
-transform = Transform3D(0.89392, 0, -0.448227, 0, 1, 0, 0.448227, 0, 0.89392, 0.0102269, 0.452771, -2.68482)
-
 [node name="spawner" type="Node" parent="."]
 script = ExtResource("2_0xm2m")
+pigeon_scene = ExtResource("5_7mycd")
 
 [node name="spawnpoint1" type="Node3D" parent="spawner"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.07848, 0.5, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.75321, 1.92821, 3.28523)
 
 [node name="spawnpoint2" type="Node3D" parent="spawner"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.363, 0.5, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.652, 1.9473, 2.65929)
 
 [node name="spawnpoint3" type="Node3D" parent="spawner"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0573301, 0.5, -9.09325)
@@ -74,24 +81,22 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0573301, 0.5, -9.09325)
 [node name="spawnpoint4" type="Node3D" parent="spawner"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.85739, 0.5, 8.03308)
 
-[node name="TruePigeon" type="CharacterBody3D" parent="."]
-transform = Transform3D(0.414333, 0, 0, 0, 0.414333, 0, 0, 0, 0.414333, 0, 1.77406, 2.09338)
-script = ExtResource("4_lquwl")
+[node name="Bread" type="RigidBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.442469, 2.04254, 1.89401)
+collision_layer = 4
+collision_mask = 3
 
-[node name="golembio" parent="TruePigeon" instance=ExtResource("4_1bvp3")]
-transform = Transform3D(0.265999, 0, 0, 0, 0.265999, 0, 0, 0, 0.265999, 0, -0.111284, 0)
+[node name="chlebek" parent="Bread" instance=ExtResource("5_5vw27")]
+transform = Transform3D(0.15, 0, 0, 0, 0.15, 0, 0, 0, 0.15, 0, 0, 0)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="TruePigeon"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.546343, 0.169411)
-shape = SubResource("SphereShape3D_5vw27")
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Bread"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0608521, 0.061873, -0.0034647)
+shape = SubResource("BoxShape3D_kek77")
 
-[node name="CameraPivot" type="Node3D" parent="TruePigeon"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.66254, -0.0190625)
-script = ExtResource("6_7mycd")
+[node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="Bread"]
+replication_config = SubResource("SceneReplicationConfig_lquwl")
+visibility_update_mode = 1
 
-[node name="Camera3D" type="Camera3D" parent="TruePigeon/CameraPivot"]
-transform = Transform3D(1, 0, 0, 0, 0.940241, 0.340511, 0, -0.340511, 0.940241, 0, 0.973814, 0.828347)
-current = true
-
-[node name="Platform" parent="." instance=ExtResource("7_272bh")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.6022, 0, 0)
+[node name="TruePigeon" parent="." instance=ExtResource("5_7mycd")]
+transform = Transform3D(0.414333, 0, 0, 0, 0.414333, 0, 0, 0, 0.414333, 0, 1.52937, 2.09338)
+visible = false

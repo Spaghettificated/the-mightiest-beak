@@ -1,6 +1,8 @@
 extends Node
 
-var pigeon_scene = preload("res://pigeon.tscn")
+#var pigeon_scene = preload("res://pigeon.tscn")
+@export var pigeon_scene: PackedScene
+#var pigeon_scene = preload("res://true_pigeon.tscn")
 
 func spawn_player(spawnpoint_id, player_id):
 	print("spawning player ", player_id, " as ", spawnpoint_id, " with name ", GameManager.players[player_id]["name"], " and color ", GameManager.players[player_id]["color"])

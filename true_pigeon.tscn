@@ -1,0 +1,125 @@
+[gd_scene load_steps=11 format=3 uid="uid://4n456ved1haw"]
+
+[ext_resource type="Script" uid="uid://bkyewmlvqmyui" path="res://true_pigeon.gd" id="1_5mp31"]
+[ext_resource type="PackedScene" uid="uid://bhmuyj7stv2jt" path="res://golembio.blend" id="2_66gfl"]
+[ext_resource type="Script" uid="uid://3qeh10ie7o8a" path="res://camera_pivot.gd" id="3_wb1jr"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_5vw27"]
+radius = 0.464218
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_272bh"]
+transparency = 1
+albedo_color = Color(0.870588, 0.733333, 1, 0.541176)
+
+[sub_resource type="SphereMesh" id="SphereMesh_5vw27"]
+material = SubResource("StandardMaterial3D_272bh")
+radius = 0.2
+height = 0.4
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_kek77"]
+radius = 0.2
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_4c57u"]
+radius = 0.163407
+
+[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_5mp31"]
+properties/0/path = NodePath(".:position")
+properties/0/spawn = true
+properties/0/replication_mode = 1
+properties/1/path = NodePath(".:rotation")
+properties/1/spawn = true
+properties/1/replication_mode = 1
+properties/2/path = NodePath("HeadPivot/Head:position")
+properties/2/spawn = true
+properties/2/replication_mode = 1
+properties/3/path = NodePath("HeadPivot/Head:rotation")
+properties/3/spawn = true
+properties/3/replication_mode = 1
+properties/4/path = NodePath("HeadPivot/Head/PinJoint3D:node_b")
+properties/4/spawn = true
+properties/4/replication_mode = 1
+properties/5/path = NodePath("CameraPivot:rotation")
+properties/5/spawn = true
+properties/5/replication_mode = 1
+properties/6/path = NodePath("HeadPivot/Head/PinJoint3D:position")
+properties/6/spawn = true
+properties/6/replication_mode = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_5mp31"]
+material = SubResource("StandardMaterial3D_272bh")
+
+[node name="TruePigeon" type="CharacterBody3D"]
+transform = Transform3D(0.414333, 0, 0, 0, 0.414333, 0, 0, 0, 0.414333, 0, 0, 0)
+collision_layer = 2
+collision_mask = 5
+script = ExtResource("1_5mp31")
+rotation_speed = 0.2
+
+[node name="golembio" parent="." instance=ExtResource("2_66gfl")]
+transform = Transform3D(0.265999, 0, 0, 0, 0.265999, 0, 0, 0, 0.265999, 0, -0.111284, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.546343, 0.169411)
+shape = SubResource("SphereShape3D_5vw27")
+
+[node name="CameraPivot" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.593222, -0.0944991)
+script = ExtResource("3_wb1jr")
+
+[node name="Camera3D" type="Camera3D" parent="CameraPivot"]
+transform = Transform3D(2.41352, 0, 0, 0, 2.26929, 0.821829, 0, -0.821829, 2.26929, -0.00136844, 0.976867, 0.826579)
+
+[node name="HeadPivot" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.50071, 0.0692539)
+
+[node name="Head" type="CharacterBody3D" parent="HeadPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.362859, -0.338207)
+collision_layer = 2
+collision_mask = 5
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="HeadPivot/Head"]
+mesh = SubResource("SphereMesh_5vw27")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="HeadPivot/Head"]
+shape = SubResource("SphereShape3D_kek77")
+
+[node name="PinJoint3D" type="PinJoint3D" parent="HeadPivot/Head"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.280857)
+node_a = NodePath("..")
+
+[node name="beakArea" type="Area3D" parent="HeadPivot/Head"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.52704)
+collision_layer = 2
+collision_mask = 4
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="HeadPivot/Head/beakArea"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.237166)
+shape = SubResource("SphereShape3D_4c57u")
+
+[node name="HeadRetractedPos" type="Node3D" parent="HeadPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.362859, -0.338207)
+
+[node name="HeadExtendedPos" type="Node3D" parent="HeadPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.362859, -0.919715)
+
+[node name="name" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.13069, -0.481189)
+billboard = 1
+text = "name"
+
+[node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="."]
+replication_config = SubResource("SceneReplicationConfig_5mp31")
+
+[node name="RightWing" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.254547, 0.684559, 0.218998)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="RightWing"]
+transform = Transform3D(0.167125, 0.0348818, 0, -0.675878, 0.00862526, 0, 0, 0, 0.696234, 0.0660463, -0.297372, 0)
+mesh = SubResource("CylinderMesh_5mp31")
+
+[node name="LeftWing" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.255, 0.685, 0.219)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LeftWing"]
+transform = Transform3D(0.167255, -0.0348801, 0, 0.675846, 0.00863196, 0, 0, 0, 0.696234, -0.066, -0.297, 0)
+mesh = SubResource("CylinderMesh_5mp31")

@@ -9,10 +9,9 @@ var input_dir: Vector3
 
 @onready var camera: Camera3D = $CameraPivot/Camera3D
 @onready var synchronizer: MultiplayerSynchronizer = $MultiplayerSynchronizer
-#@onready var head: CharacterBody3D = $CameraPivot/headPivot
-#@onready var beakArea = $CameraPivot/headPivot/beakArea
-#@onready var beak = $CameraPivot/headPivot/PinJoint3D
-#@onready var camera = get_child(2)
+@onready var head: CharacterBody3D = $CameraPivot/headPivot
+@onready var beakArea = $CameraPivot/headPivot/beakArea
+@onready var beak = $CameraPivot/headPivot/PinJoint3D
 
 func _ready() -> void:
 	if synchronizer != null:
@@ -53,29 +52,44 @@ func get_input():
 		input_dir = input_dir.normalized()
 		
 		
-	#if Input.is_action_pressed("dziob"):
-		#head.position.z = -0.8
-	#else:
-		#head.position.z = -0.4
-	#
-	#if Input.is_action_just_pressed("trzym"):
-		#var found = false
-		#for body in beakArea.get_overlapping_bodies():
-			#print(body)
-			#if body != head:
-				#print("found!")
-				#beak.node_b = body.get_path()
-				#found = true
-				#break
-		#if not found:
-			#beak.node_b = NodePath("")
-	#if Input.is_action_just_released("trzym"):
-		#beak.node_b = NodePath("")
+	if Input.is_action_pressed("dziob"):
+		head.position.z = -0.8
+	else:
+		head.position.z = -0.4
+	
+	if Input.is_action_just_pressed("trzym"):
+		var found = false
+		for body in beakArea.get_overlapping_bodies():
+			print(body)
+			if body != head:
+				print("found!")
+				beak.node_b = body.get_path()
+				found = true
+				break
+		if not found:
+			beak.node_b = NodePath("")
+	if Input.is_action_just_released("trzym"):
+		beak.node_b = NodePath("")
 
 func move_and_rotate(delta):
 	var target_velocity = input_dir * speed
 	velocity.x = target_velocity.x
 	velocity.z = target_velocity.z
+	
+	#if input_dir != Vector3.ZERO:
+		#var dir = -transform.basis.z.normalized()
+		#var angle = dir.signed_angle_to(input_dir, Vector3.UP)
+	
+	var dir = -transform.basis.z.normalized()
+	var camera_dir = Plane.PLANE_XZ.project(-camera.get_camera_transform().basis.z).normalized()
+	var angle = dir.signed_angle_to(camera_dir, Vector3.UP)
+	print("camera dir: ", camera_dir, "   dir: ", dir)
+	if abs(angle)>0.01:
+		#angle = min(abs(angle), rotation_speed) * sign(angle)
+		angle = clamp(angle, -rotation_speed, rotation_speed)
+		rotate_y(angle)
+		$CameraPivot.rotate_y(-angle * 0.5)
+	
 
 
 func set_player_name(name):
