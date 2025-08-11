@@ -1,9 +1,10 @@
-[gd_scene load_steps=14 format=3 uid="uid://crwwxklicmoqt"]
+[gd_scene load_steps=16 format=3 uid="uid://crwwxklicmoqt"]
 
 [ext_resource type="Script" uid="uid://cjlyxkl2e0ui3" path="res://level_scene.gd" id="1_h2yge"]
 [ext_resource type="Script" uid="uid://h5dghowo4uya" path="res://spawner.gd" id="2_0xm2m"]
 [ext_resource type="PackedScene" uid="uid://bvuwrto824sas" path="res://chlebek.blend" id="5_5vw27"]
 [ext_resource type="PackedScene" uid="uid://4n456ved1haw" path="res://true_pigeon.tscn" id="5_7mycd"]
+[ext_resource type="PackedScene" uid="uid://8kahsnbuk6i8" path="res://slonce_golombiowe.blend" id="6_7mycd"]
 [ext_resource type="PackedScene" uid="uid://ccptss1lwdvo1" path="res://platform.tscn" id="7_272bh"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_7mycd"]
@@ -35,6 +36,14 @@ properties/0/replication_mode = 1
 properties/1/path = NodePath(".:rotation")
 properties/1/spawn = true
 properties/1/replication_mode = 1
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_272bh"]
+albedo_color = Color(1, 0.898039, 0.466667, 1)
+emission_enabled = true
+emission = Color(0.988235, 0.988235, 0.670588, 1)
+emission_energy_multiplier = 0.71
+backlight_enabled = true
+backlight = Color(0.870588, 0.243137, 0, 1)
 
 [node name="Node3D" type="Node3D"]
 script = ExtResource("1_h2yge")
@@ -100,3 +109,21 @@ visibility_update_mode = 1
 [node name="TruePigeon" parent="." instance=ExtResource("5_7mycd")]
 transform = Transform3D(0.414333, 0, 0, 0, 0.414333, 0, 0, 0, 0.414333, 0, 1.52937, 2.09338)
 visible = false
+
+[node name="slonce_golombiowe" parent="." instance=ExtResource("6_7mycd")]
+transform = Transform3D(0.169298, 0, -0.985565, 0, 1, 0, 0.985565, 0, 0.169298, 0, 17.8813, -36.45)
+
+[node name="Cube" parent="slonce_golombiowe" index="0"]
+surface_material_override/0 = SubResource("StandardMaterial3D_272bh")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="slonce_golombiowe"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.96957, 0, 0.649986)
+light_color = Color(1, 1, 0.713726, 1)
+light_energy = 16.0
+light_indirect_energy = 16.0
+light_volumetric_fog_energy = 16.0
+light_size = 0.535
+omni_range = 12.265
+omni_attenuation = 10.0
+
+[editable path="slonce_golombiowe"]
