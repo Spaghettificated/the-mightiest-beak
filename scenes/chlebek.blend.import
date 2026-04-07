@@ -3,21 +3,23 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://bhmuyj7stv2jt"
-path="res://.godot/imported/golembio.blend-286990883d540d5a164a63c2786a2b43.scn"
+uid="uid://bvuwrto824sas"
+path="res://.godot/imported/chlebek.blend-ff71914eefe75340797cddb064607f17.scn"
 
 [deps]
 
-source_file="res://golembio.blend"
-dest_files=["res://.godot/imported/golembio.blend-286990883d540d5a164a63c2786a2b43.scn"]
+source_file="res://scenes/chlebek.blend"
+dest_files=["res://.godot/imported/chlebek.blend-ff71914eefe75340797cddb064607f17.scn"]
 
 [params]
 
 nodes/root_type=""
 nodes/root_name=""
+nodes/root_script=null
 nodes/apply_root_scale=true
 nodes/root_scale=1.0
 nodes/import_as_skeleton_bones=false
+nodes/use_name_suffixes=true
 nodes/use_node_type_suffixes=true
 meshes/ensure_tangents=true
 meshes/generate_lods=true
@@ -32,19 +34,10 @@ animation/trimming=false
 animation/remove_immutable_tracks=true
 animation/import_rest_as_RESET=false
 import_script/path=""
-_subresources={
-"nodes": {
-"PATH:Cylinder": {
-"import/skip_import": true
-},
-"PATH:GOLOMBIO_003": {
-"import/skip_import": true
-},
-"PATH:GOLOMBIO_004": {
-"import/skip_import": true
-}
-}
-}
+materials/extract=0
+materials/extract_format=0
+materials/extract_path=""
+_subresources={}
 blender/nodes/visible=0
 blender/nodes/active_collection_only=false
 blender/nodes/punctual_lights=false
@@ -63,3 +56,4 @@ blender/materials/export_materials=1
 blender/animation/limit_playback=true
 blender/animation/always_sample=true
 blender/animation/group_tracks=true
+gltf/naming_version=0

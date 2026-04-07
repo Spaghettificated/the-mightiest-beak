@@ -50,7 +50,7 @@ func _on_join_button_down() -> void:
 
 @rpc("any_peer","call_local")
 func start_game():
-	var scene = load("res://main.tscn").instantiate()
+	var scene = load("res://scenes/main.tscn").instantiate()
 	get_tree().root.add_child(scene)
 	self.hide()
 

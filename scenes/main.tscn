@@ -1,11 +1,11 @@
 [gd_scene load_steps=16 format=3 uid="uid://crwwxklicmoqt"]
 
-[ext_resource type="Script" uid="uid://cjlyxkl2e0ui3" path="res://level_scene.gd" id="1_h2yge"]
-[ext_resource type="Script" uid="uid://h5dghowo4uya" path="res://spawner.gd" id="2_0xm2m"]
-[ext_resource type="PackedScene" uid="uid://bvuwrto824sas" path="res://chlebek.blend" id="5_5vw27"]
-[ext_resource type="PackedScene" uid="uid://4n456ved1haw" path="res://true_pigeon.tscn" id="5_7mycd"]
-[ext_resource type="PackedScene" uid="uid://8kahsnbuk6i8" path="res://slonce_golombiowe.blend" id="6_7mycd"]
-[ext_resource type="PackedScene" uid="uid://ccptss1lwdvo1" path="res://platform.tscn" id="7_272bh"]
+[ext_resource type="Script" uid="uid://cjlyxkl2e0ui3" path="res://scripts/level_scene.gd" id="1_tefeu"]
+[ext_resource type="PackedScene" uid="uid://ccptss1lwdvo1" path="res://scenes/platform.tscn" id="2_o6xl0"]
+[ext_resource type="Script" uid="uid://h5dghowo4uya" path="res://scripts/spawner.gd" id="3_tipki"]
+[ext_resource type="PackedScene" uid="uid://4n456ved1haw" path="res://scenes/true_pigeon.tscn" id="4_85g3d"]
+[ext_resource type="PackedScene" uid="uid://bvuwrto824sas" path="res://scenes/chlebek.blend" id="5_choun"]
+[ext_resource type="PackedScene" uid="uid://8kahsnbuk6i8" path="res://scenes/slonce_golombiowe.blend" id="6_ya4ey"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_7mycd"]
 size = Vector3(4.545, 1.905, 0.595)
@@ -46,7 +46,7 @@ backlight_enabled = true
 backlight = Color(0.870588, 0.243137, 0, 1)
 
 [node name="Node3D" type="Node3D"]
-script = ExtResource("1_h2yge")
+script = ExtResource("1_tefeu")
 
 [node name="Wall" type="StaticBody3D" parent="."]
 transform = Transform3D(0.904872, 0, -0.425685, 0, 1, 0, 0.425685, 0, 0.904872, 3.82688, 0.332266, -3.82091)
@@ -58,7 +58,7 @@ mesh = SubResource("BoxMesh_7mycd")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Wall"]
 shape = SubResource("ConcavePolygonShape3D_272bh")
 
-[node name="Platform" parent="." instance=ExtResource("7_272bh")]
+[node name="Platform" parent="." instance=ExtResource("2_o6xl0")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.6022, 0, 0)
 collision_mask = 7
 
@@ -75,8 +75,8 @@ mesh = SubResource("PlaneMesh_h2yge")
 transform = Transform3D(1, 0, 0, 0, -0.227552, 0.973766, 0, -0.973766, -0.227552, 1.33376, 2.69711, -1.89172)
 
 [node name="spawner" type="Node" parent="."]
-script = ExtResource("2_0xm2m")
-pigeon_scene = ExtResource("5_7mycd")
+script = ExtResource("3_tipki")
+pigeon_scene = ExtResource("4_85g3d")
 
 [node name="spawnpoint1" type="Node3D" parent="spawner"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.75321, 1.92821, 3.28523)
@@ -95,7 +95,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.442469, 2.04254, 1.89401)
 collision_layer = 4
 collision_mask = 3
 
-[node name="chlebek" parent="Bread" instance=ExtResource("5_5vw27")]
+[node name="chlebek" parent="Bread" instance=ExtResource("5_choun")]
 transform = Transform3D(0.15, 0, 0, 0, 0.15, 0, 0, 0, 0.15, 0, 0, 0)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Bread"]
@@ -106,11 +106,11 @@ shape = SubResource("BoxShape3D_kek77")
 replication_config = SubResource("SceneReplicationConfig_lquwl")
 visibility_update_mode = 1
 
-[node name="TruePigeon" parent="." instance=ExtResource("5_7mycd")]
+[node name="TruePigeon" parent="." instance=ExtResource("4_85g3d")]
 transform = Transform3D(0.414333, 0, 0, 0, 0.414333, 0, 0, 0, 0.414333, 0, 1.52937, 2.09338)
 visible = false
 
-[node name="slonce_golombiowe" parent="." instance=ExtResource("6_7mycd")]
+[node name="slonce_golombiowe" parent="." instance=ExtResource("6_ya4ey")]
 transform = Transform3D(0.169298, 0, -0.985565, 0, 1, 0, 0.985565, 0, 0.169298, 0, 17.8813, -36.45)
 
 [node name="Cube" parent="slonce_golombiowe" index="0"]

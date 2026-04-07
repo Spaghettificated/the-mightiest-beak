@@ -1,6 +1,6 @@
 [gd_scene load_steps=7 format=3 uid="uid://ccptss1lwdvo1"]
 
-[ext_resource type="PackedScene" uid="uid://bm2yaus3r6m0u" path="res://peron.blend" id="1_mi635"]
+[ext_resource type="PackedScene" uid="uid://bm2yaus3r6m0u" path="res://scenes/peron.blend" id="1_mi635"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_kek77"]
 size = Vector3(30.4883, 0.53125, 10.1836)

@@ -1,15 +1,15 @@
 [gd_scene load_steps=11 format=3 uid="uid://4n456ved1haw"]
 
-[ext_resource type="Script" uid="uid://bkyewmlvqmyui" path="res://true_pigeon.gd" id="1_5mp31"]
-[ext_resource type="PackedScene" uid="uid://bhmuyj7stv2jt" path="res://golembio.blend" id="2_66gfl"]
-[ext_resource type="Script" uid="uid://3qeh10ie7o8a" path="res://camera_pivot.gd" id="3_wb1jr"]
+[ext_resource type="Script" uid="uid://bkyewmlvqmyui" path="res://scripts/true_pigeon.gd" id="1_5mp31"]
+[ext_resource type="PackedScene" uid="uid://bhmuyj7stv2jt" path="res://scenes/golembio.blend" id="2_66gfl"]
+[ext_resource type="Script" uid="uid://3qeh10ie7o8a" path="res://scripts/camera_pivot.gd" id="3_wb1jr"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_5vw27"]
 radius = 0.464218
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_272bh"]
 transparency = 1
-albedo_color = Color(0.870588, 0.733333, 1, 0.541176)
+albedo_color = Color(0.839211, 0.753325, 0.974643, 0.541176)
 
 [sub_resource type="SphereMesh" id="SphereMesh_5vw27"]
 material = SubResource("StandardMaterial3D_272bh")
@@ -51,7 +51,6 @@ material = SubResource("StandardMaterial3D_272bh")
 [node name="TruePigeon" type="CharacterBody3D"]
 transform = Transform3D(0.414333, 0, 0, 0, 0.414333, 0, 0, 0, 0.414333, 0, 0, 0)
 collision_layer = 2
-collision_mask = 5
 script = ExtResource("1_5mp31")
 rotation_speed = 0.2
 

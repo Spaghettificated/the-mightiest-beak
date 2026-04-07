@@ -3,21 +3,23 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://bvuwrto824sas"
-path="res://.godot/imported/chlebek.blend-46ac6d3edc699d5358c1710eb5bfe618.scn"
+uid="uid://8kahsnbuk6i8"
+path="res://.godot/imported/slonce_golombiowe.blend-5e94fcb563469ca22f306bda30457db0.scn"
 
 [deps]
 
-source_file="res://chlebek.blend"
-dest_files=["res://.godot/imported/chlebek.blend-46ac6d3edc699d5358c1710eb5bfe618.scn"]
+source_file="res://scenes/slonce_golombiowe.blend"
+dest_files=["res://.godot/imported/slonce_golombiowe.blend-5e94fcb563469ca22f306bda30457db0.scn"]
 
 [params]
 
 nodes/root_type=""
 nodes/root_name=""
+nodes/root_script=null
 nodes/apply_root_scale=true
 nodes/root_scale=1.0
 nodes/import_as_skeleton_bones=false
+nodes/use_name_suffixes=true
 nodes/use_node_type_suffixes=true
 meshes/ensure_tangents=true
 meshes/generate_lods=true
@@ -32,6 +34,9 @@ animation/trimming=false
 animation/remove_immutable_tracks=true
 animation/import_rest_as_RESET=false
 import_script/path=""
+materials/extract=0
+materials/extract_format=0
+materials/extract_path=""
 _subresources={}
 blender/nodes/visible=0
 blender/nodes/active_collection_only=false
@@ -51,3 +56,4 @@ blender/materials/export_materials=1
 blender/animation/limit_playback=true
 blender/animation/always_sample=true
 blender/animation/group_tracks=true
+gltf/naming_version=0

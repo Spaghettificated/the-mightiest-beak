@@ -1,7 +1,7 @@
 [gd_scene load_steps=7 format=3 uid="uid://bwrnxy3gpn57j"]
 
-[ext_resource type="Script" uid="uid://wh87t6shigeq" path="res://pigeon.gd" id="1_p3npc"]
-[ext_resource type="PackedScene" uid="uid://0jmgy36y1000" path="res://camera_man.tscn" id="2_vw3md"]
+[ext_resource type="Script" uid="uid://wh87t6shigeq" path="res://scripts/pigeon.gd" id="1_p3npc"]
+[ext_resource type="PackedScene" uid="uid://0jmgy36y1000" path="res://scenes/camera_man.tscn" id="2_vw3md"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_7dm0k"]
 

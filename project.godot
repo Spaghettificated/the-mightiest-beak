@@ -12,12 +12,12 @@ config_version=5
 
 config/name="The Mightiest Beak"
 run/main_scene="uid://craxo666dvh67"
-config/features=PackedStringArray("4.4", "Forward Plus")
-config/icon="res://icon.svg"
+config/features=PackedStringArray("4.5", "Forward Plus")
+config/icon="uid://h1trdshw2c0q"
 
 [autoload]
 
-GameManager="*res://game_manager.gd"
+GameManager="*res://scripts/game_manager.gd"
 
 [editor]
 
